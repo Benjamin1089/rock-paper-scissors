@@ -4,12 +4,12 @@ let computerScore = 0;
 function getComputerChoice() {
     let randNum = Math.random();
     if (randNum < 0.34) {
-        return("Rock");
+        return("rock");
     } else if(randNum < 0.67) {
-        return("Paper");
+        return("paper");
     }
     else {
-        return("Scissors");
+        return("scissors");
     }
 }
 
@@ -18,5 +18,36 @@ function getHumanChoice() {
     return(choice);
 }
 
-console.log(getComputerChoice());
-console.log(getHumanChoice());
+function playRound(humanChoice, computerChoice) {
+    humanChoice = humanChoice.toLowerCase();
+    
+    if (humanChoice == computerChoice) {
+        console.log("It's a tie!");
+    } else if (humanChoice == "rock") {
+        if (computerChoice == "paper") {
+            computerScore++;
+            console.log("You lose! Paper covers rock!");
+        } else {
+            humanScore++;
+            console.log("You win! Rock crushed scissors!");
+        }
+    } else if (humanChoice == "paper") {
+        if (computerChoice == "rock") {
+            humanScore++;
+            console.log("You win! Paper covers rock!");
+        } else {
+            computerScore++;
+            console.log("You lose! Scissors cuts paper!");
+        }
+    } else {
+        if (computerChoice == "rock") {
+            computerScore++;
+            console.log("You lose! Rock crushes scissors!");
+        } else {
+            humanScore++;
+            console.log("You win! Scissors cuts paper!");
+        }
+    }
+}
+
+playRound(getHumanChoice(), getComputerChoice());
