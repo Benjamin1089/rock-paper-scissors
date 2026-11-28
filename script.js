@@ -50,12 +50,17 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-function playGame() {
-    playRound(getHumanChoice(), getComputerChoice());
-    playRound(getHumanChoice(), getComputerChoice());
-    playRound(getHumanChoice(), getComputerChoice());
-    playRound(getHumanChoice(), getComputerChoice());
-    playRound(getHumanChoice(), getComputerChoice());
-}
+const rButton = document.querySelector("#rock");
+rButton.addEventListener("click", function() {
+    playRound("rock", getComputerChoice());
+});
 
-// playGame();
+const pButton = document.querySelector("#paper");
+pButton.addEventListener("click", function() {
+    playRound("paper", getComputerChoice());
+});
+
+const sButton = document.querySelector("#scissors");
+sButton.addEventListener("click", function() {
+    playRound("scissors", getComputerChoice());
+});
