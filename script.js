@@ -58,4 +58,4 @@ function playGame() {
     playRound(getHumanChoice(), getComputerChoice());
 }
 
-playGame();
+// playGame();
