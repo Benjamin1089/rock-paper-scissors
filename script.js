@@ -19,49 +19,59 @@ function getHumanChoice() {
 }
 
 const output = document.querySelector(".output");
+const scoreboard = document.querySelector(".score");
+const winnerDisplay = document.querySelector(".winner")
 
 function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
-    
-    if (humanChoice == computerChoice) {
-        let result = document.createElement("p");
-        result.textContent = "It's a tie!";
-        output.appendChild(result);
-    } else if (humanChoice == "rock") {
-        if (computerChoice == "paper") {
-            computerScore++;
+    if (humanScore < 5 && computerScore < 5) {
+        humanChoice = humanChoice.toLowerCase();
+        
+        if (humanChoice == computerChoice) {
             let result = document.createElement("p");
-            result.textContent = "You lose! Paper covers rock!";
+            result.textContent = "It's a tie!";
             output.appendChild(result);
+        } else if (humanChoice == "rock") {
+            if (computerChoice == "paper") {
+                computerScore++;
+                let result = document.createElement("p");
+                result.textContent = "You lose! Paper covers rock!";
+                output.appendChild(result);
+            } else {
+                humanScore++;
+                let result = document.createElement("p");
+                result.textContent = "You win! Rock crushes scissors!";
+                output.appendChild(result);
+            }
+        } else if (humanChoice == "paper") {
+            if (computerChoice == "rock") {
+                humanScore++;
+                let result = document.createElement("p");
+                result.textContent = "You win! Paper covers rock!";
+                output.appendChild(result);;
+            } else {
+                computerScore++;
+                let result = document.createElement("p");
+                result.textContent = "You lose! Scissors cuts paper!";
+                output.appendChild(result);
+            }
         } else {
-            humanScore++;
-            let result = document.createElement("p");
-            result.textContent = "You win! Rock crushes scissors!";
-            output.appendChild(result);
+            if (computerChoice == "rock") {
+                computerScore++;
+                let result = document.createElement("p");
+                result.textContent = "You lose! Rock crushes scissors!";
+                output.appendChild(result);
+            } else {
+                humanScore++;
+                let result = document.createElement("p");
+                result.textContent = "You win! Scissors cuts paper!";
+                output.appendChild(result);
+            }
         }
-    } else if (humanChoice == "paper") {
-        if (computerChoice == "rock") {
-            humanScore++;
-            let result = document.createElement("p");
-            result.textContent = "You win! Paper covers rock!";
-            output.appendChild(result);;
-        } else {
-            computerScore++;
-            let result = document.createElement("p");
-            result.textContent = "You lose! Scissors cuts paper!";
-            output.appendChild(result);
-        }
-    } else {
-        if (computerChoice == "rock") {
-            computerScore++;
-            let result = document.createElement("p");
-            result.textContent = "You lose! Rock crushes scissors!";
-            output.appendChild(result);
-        } else {
-            humanScore++;
-            let result = document.createElement("p");
-            result.textContent = "You win! Scissors cuts paper!";
-            output.appendChild(result);
+        scoreboard.textContent = `Player: ${humanScore} - Computer: ${computerScore}`;
+        if (humanScore == 5) {
+            winnerDisplay.textContent = "You win!";
+        } else if (computerScore == 5) {
+            winnerDisplay.textContent = "You lose!";
         }
     }
 }
