@@ -18,34 +18,50 @@ function getHumanChoice() {
     return(choice);
 }
 
+const output = document.querySelector(".output");
+
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
     
     if (humanChoice == computerChoice) {
-        console.log("It's a tie!");
+        let result = document.createElement("p");
+        result.textContent = "It's a tie!";
+        output.appendChild(result);
     } else if (humanChoice == "rock") {
         if (computerChoice == "paper") {
             computerScore++;
-            console.log("You lose! Paper covers rock!");
+            let result = document.createElement("p");
+            result.textContent = "You lose! Paper covers rock!";
+            output.appendChild(result);
         } else {
             humanScore++;
-            console.log("You win! Rock crushed scissors!");
+            let result = document.createElement("p");
+            result.textContent = "You win! Rock crushes scissors!";
+            output.appendChild(result);
         }
     } else if (humanChoice == "paper") {
         if (computerChoice == "rock") {
             humanScore++;
-            console.log("You win! Paper covers rock!");
+            let result = document.createElement("p");
+            result.textContent = "You win! Paper covers rock!";
+            output.appendChild(result);;
         } else {
             computerScore++;
-            console.log("You lose! Scissors cuts paper!");
+            let result = document.createElement("p");
+            result.textContent = "You lose! Scissors cuts paper!";
+            output.appendChild(result);
         }
     } else {
         if (computerChoice == "rock") {
             computerScore++;
-            console.log("You lose! Rock crushes scissors!");
+            let result = document.createElement("p");
+            result.textContent = "You lose! Rock crushes scissors!";
+            output.appendChild(result);
         } else {
             humanScore++;
-            console.log("You win! Scissors cuts paper!");
+            let result = document.createElement("p");
+            result.textContent = "You win! Scissors cuts paper!";
+            output.appendChild(result);
         }
     }
 }
